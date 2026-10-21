@@ -1,0 +1,369 @@
+/* =====================================================
+   Café Mirabelle — feuille de style unique 
+   Points de rupture : 40em et 48em
+   ===================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --beurre: #ffe680;
+  --beurre-fonce: #f6d45a;
+  --sauge: #9ba67f;
+  --vert: #3e5b47;
+  --encre: #1f2b22;
+  --jasmin: #fffcf2;
+  --blanc: #ffffff;
+  --texte-2: #53604a;
+  --bordure: #d9d4bb;
+  --champ: #7d9283;
+  --moutarde: #c98a1b;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--jasmin);
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--vert);
+
+}
+
+h1 { font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3.375rem); }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.25rem); }
+h3 { font-size: 1.5rem; font-style: italic; }
+
+p { margin: 0 0 1rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--vert); text-underline-offset: 0.2em; }
+a:hover { color: var(--encre); }
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 3px;
+}
+img { display: block; max-width: 100%; height: auto; border-radius: 0.75rem; }
+address { font-style: normal; }
+
+/* ---------- 3. Conteneur et lien d'évitement ---------- */
+.conteneur {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+.conteneur--etroit { max-width: 45rem; }
+
+.lien-evitement {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--encre);
+  color: var(--beurre);
+  border-radius: 0.5rem;
+}
+.lien-evitement:focus { left: 0.5rem; }
+
+/* ---------- 4. En-tête et menu ---------- */
+.entete {
+  background: var(--jasmin);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete__barre {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: center;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--vert);
+}
+.logo::before {
+  content: "";
+  width: 2rem;
+  height: 2rem;
+  background: url("../images/jasmin.svg") center / contain no-repeat;
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.menu a {
+  display: block;
+  padding: 0.55rem 0.5rem;
+  border: 1.5px solid var(--vert);
+  border-radius: 0.75rem;
+  text-align: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+.menu a:hover { background: var(--beurre); }
+.menu a[aria-current="page"] { background: var(--beurre); }
+
+/* ---------- 5. Boutons ---------- */
+.boutons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.bouton {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border: 2px solid var(--vert);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton--principal, .bouton--vert { background: var(--vert); color: var(--beurre); }
+.bouton--principal:hover, .bouton--vert:hover { background: var(--encre); border-color: var(--encre); color: var(--beurre); }
+.bouton--secondaire { background: transparent; color: var(--encre); border-color: var(--encre); }
+.bouton--secondaire:hover { background: var(--encre); color: var(--beurre); }
+
+/* ---------- 6. Présentation ---------- */
+.hero { display: grid; background: var(--beurre); }
+.hero__texte { padding: 2.5rem 1rem; }
+.hero__surtitre {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--vert);
+}
+.hero h1 { color: var(--encre); }
+.hero__intro { max-width: 34em; margin-block: 1.25rem 1.75rem; font-size: 1.15rem; color: #3b4a2f; }
+.hero__image img {
+  width: 100%;
+  height: 15rem;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* ---------- 7. Sections : espacements et fonds ---------- */
+.histoire, .carte, .galerie, .reservation { padding-block: 2.5rem; }
+.histoire { background: var(--sauge); }
+.galerie { background: var(--sauge); }
+.histoire h2, .galerie h2 { color: var(--jasmin); }
+
+/* ---------- 8. Histoire et horaires ---------- */
+.histoire__grille { display: grid; gap: 2rem; }
+.histoire__texte p { max-width: 30em; font-family: var(--serif); font-size: 1.25rem; line-height: 1.7; }
+
+.horaires {
+  padding: 1.5rem;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -30px rgba(31, 43, 34, 0.5);
+}
+.horaires address { margin-top: 1.25rem; color: var(--texte-2); }
+
+.liste-horaires li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px dashed rgba(31, 43, 34, 0.25);
+  font-weight: 500;
+}
+
+/* ---------- 9. La carte (tableau) ---------- */
+.carte h2 { text-align: center; margin-bottom: 1.5rem; }
+.carte__planche {
+  position: relative;
+  padding: 1rem;
+  background: var(--beurre);
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+.carte__planche::before, .carte__planche::after {
+  content: "";
+  position: absolute;
+  width: 9rem;
+  height: 7rem;
+  background: url("../images/branche.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.carte__planche::before { top: -0.5rem; right: -1rem; transform: rotate(10deg); }
+.carte__planche::after { bottom: -0.5rem; left: -1rem; transform: scaleY(-1) rotate(-8deg); }
+
+table { position: relative; z-index: 1; width: 100%; border-collapse: collapse; text-align: left; }
+caption {
+  padding-bottom: 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  text-align: left;
+  color: var(--vert);
+}
+th, td { padding: 0.8rem 0.6rem; }
+thead th { background: rgba(255, 255, 255, 0.55); font-weight: 700; }
+tbody tr { border-bottom: 2px dotted rgba(31, 43, 34, 0.35); }
+tbody th { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+th:last-child, td:last-child {
+  text-align: right;
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--vert);
+}
+thead th:last-child { font-family: var(--sans); color: inherit; }
+.col-categorie { display: none; }
+
+/* ---------- 10. Galerie ---------- */
+.galerie h2 { margin-bottom: 1.5rem; }
+.galerie__grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.galerie__grille li { overflow: hidden; border-radius: 0.75rem; background: var(--vert); }
+.galerie__grille img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.7s;
+}
+.galerie__grille li:hover img { transform: scale(1.06); }
+
+/* ---------- 11. Formulaire ---------- */
+.reservation h2 { margin-bottom: 0.5rem; }
+.reservation form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 1.5rem;
+  box-shadow: 0 35px 60px -40px rgba(31, 43, 34, 0.45);
+}
+.champ { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.champs-ligne { display: flex; flex-direction: column; gap: 1.25rem; }
+label { font-weight: 700; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--champ);
+  border-radius: 0.75rem;
+  background: var(--jasmin);
+  font: inherit;
+  color: inherit;
+}
+textarea { resize: vertical; }
+.reservation .bouton { width: 100%; padding-block: 1rem; }
+
+/* ---------- 12. Pied de page ---------- */
+.pied { padding-top: 3rem; background: var(--vert); color: var(--jasmin); }
+.pied a { color: var(--beurre); }
+.pied a:hover { color: var(--blanc); }
+.pied h2 { font-size: 1.5rem; font-style: italic; color: var(--beurre); }
+.pied__haut {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem 3rem;
+}
+.pied__nom { margin-bottom: 0.25rem; font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
+.pied__image { width: 100%; max-width: 15rem; margin-top: 1rem; }
+.pied .liste-horaires li { border-bottom-color: rgba(255, 252, 242, 0.25); }
+.pied__bas { margin-top: 3rem; background: rgba(0, 0, 0, 0.2); }
+.pied__barre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.pied__barre p { margin: 0; }
+.pied__liens { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* ---------- 13. Page de texte (mentions légales) ---------- */
+.page-texte { padding-block: 2.5rem; }
+.page-texte h2 { margin-top: 2rem; }
+
+/* =====================================================
+   ≥ 40em
+   ===================================================== */
+@media (min-width: 40em) {
+  .boutons { flex-direction: row; flex-wrap: wrap; }
+  .champs-ligne { flex-direction: row; }
+  .reservation form { padding: 2.5rem; }
+  .reservation .bouton { width: auto; align-self: flex-start; }
+}
+
+/* =====================================================
+   ≥ 48em (ordinateur)
+   ===================================================== */
+@media (min-width: 48em) {
+  .conteneur { padding-inline: 2rem; }
+
+  /* En-tête : une ligne de 5rem */
+  .entete { position: sticky; top: 0; z-index: 50; }
+  .entete__barre { grid-template-columns: auto 1fr; align-items: center; height: 5rem; padding-block: 0; }
+  .logo { justify-self: start; }
+  .menu { display: flex; justify-content: flex-end; align-items: center; gap: 0.25rem; }
+  .menu a { padding: 0.5rem 0.9rem; border: 0; border-bottom: 4px solid transparent; border-radius: 0; }
+  .menu a:hover { background: transparent; border-bottom-color: var(--beurre-fonce); }
+  .menu a[aria-current="page"] { background: transparent; border-bottom-color: var(--moutarde); }
+
+  /* Présentation : 7fr / 6fr */
+  .hero { grid-template-columns: 7fr 6fr; }
+  .hero__texte { padding: 5.5rem 4rem; }
+  .hero__image { align-self: end; padding: 3.5rem 3rem 0 0; }
+  .hero__image img {
+    height: 100%;
+    min-height: 27.5rem;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 0 0 10px var(--beurre-fonce);
+  }
+
+  .histoire, .carte, .galerie, .reservation { padding-block: 5rem; }
+  .page-texte { padding-block: 5rem; }
+
+  /* Histoire : 3fr / 2fr */
+  .histoire__grille { grid-template-columns: 3fr 2fr; gap: 3.5rem; align-items: center; }
+  .horaires { padding: 2.25rem 2.5rem 3.5rem; border-radius: 1rem 1rem 6rem 1rem; }
+
+  /* Tableau : 3 colonnes */
+  .carte__planche { padding: 2.5rem 3.5rem; }
+  .col-categorie { display: table-cell; }
+  caption { font-size: 1.4rem; }
+  tbody th { font-size: 1.5rem; }
+  th:last-child, td:last-child { font-size: 1.4rem; }
+  thead th:last-child { font-size: 1rem; }
+
+  /* Galerie : 3 colonnes */
+  .galerie__grille { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .galerie__grille li:nth-child(3n + 2) { margin-top: 2rem; }
+  .galerie__grille li:nth-child(3) { border-radius: 0.75rem 0.75rem 0.75rem 6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
